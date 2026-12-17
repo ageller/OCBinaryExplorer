@@ -270,14 +270,16 @@ class setTableData(Resource):
                             logging.warning("setTableData: error fetching column %r: %s", c, e)
             finally:
                 conn.close()
-        table_data_df.fillna('', inplace=True)
+        # Replace missing values (SQL NULL) with '' for the frontend. Cast to object first:
+        # pandas 3 raises a TypeError when filling '' into a numeric column.
+        table_data_df = table_data_df.astype(object).where(table_data_df.notna(), '')
         return {"table_data": table_data_df.to_dict(orient = 'records')}, 200
 api.add_resource(setTableData, '/ocbexapi/setTableData')
 
 class myPygwalker(Resource):
     decorators = [limiter.limit("30 per minute")]
-    # I created a plot that had configs I liked, and copied that config line below
-    # note that this requires pygwalker version 0.4.9.11
+    # I created a plot that had configs I liked, and copied that config line below.
+    # The spec was saved with pygwalker 0.4.9.11; pygwalker 0.5.x loads it unchanged.
     def post(self):
         data, err = _validate_request(str_fields=('cluster', 'table'), dict_fields=('table_columns',))
         if err: return err
