@@ -16,7 +16,7 @@
     "@mui/material": "7.3.6",
     "export-to-csv": "^1.4.0",
     "material-react-table": "3.2.1",
-    "next": "^16.0.10",
+    "next": "^16.4.5",
     "plotly.js-cartesian-dist-min": "^3.7.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
