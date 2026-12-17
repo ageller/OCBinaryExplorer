@@ -13,6 +13,9 @@ import pandas as pd
 import numpy as np
 import pygwalker as pyg
 
+# Stop pygwalker from contacting its servers (version check on every render, usage tracking)
+pyg.GlobalVarManager.set_privacy('offline')
+
 # Initializing flask app
 app = Flask(__name__)
 # nginx is the only client that can reach gunicorn (bound to 127.0.0.1), so trust its X-Forwarded-For
